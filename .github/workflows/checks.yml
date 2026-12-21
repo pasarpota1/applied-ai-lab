@@ -29,7 +29,7 @@ jobs:
           export JOURNAL_PASSWORD="$(python -c 'import secrets; print(secrets.token_hex(32))')"
           echo "::add-mask::$JOURNAL_PASSWORD"
           trap 'docker compose down -v' EXIT
-          docker compose up -d --build --wait
+          docker compose up -d --build --wait || { docker compose logs --tail=40 web; exit 1; }
           curl -fsS --retry 12 --retry-connrefused --retry-delay 2 http://127.0.0.1:8000/ >/dev/null
           curl -fsS -H 'Content-Type: text/csv' --data-binary @sample.csv http://127.0.0.1:8000/api/import
           curl -fsS http://127.0.0.1:8000/api/report | python -c 'import json,sys; d=json.load(sys.stdin); assert (d["count"],d["net"],d["fees"])==(10,6100,1100)'
