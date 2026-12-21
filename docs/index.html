@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; form-action 'none'; base-uri 'none'">
+  <title>Closebook · Interactive trade journal</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="journal.js"></script>
+</head>
+<body>
+<main>
+  <header><strong>Closebook</strong><a href="https://github.com/pasarpota1/applied-ai-lab/tree/main/journal">View source ↗</a></header>
+  <section class="title">
+    <div><small>SYNTHETIC DATA &nbsp; / &nbsp; JAN 5–16, 2026</small><h1>Trade journal</h1></div>
+    <div id="filters" role="group" aria-label="Filter all results by symbol">
+      <button aria-pressed="true">All</button><button aria-pressed="false">AXQ</button>
+      <button aria-pressed="false">BNQ</button><button aria-pressed="false">CZQ</button>
+    </div>
+  </section>
+  <noscript>Enable JavaScript to explore the fictional trades.</noscript>
+  <section id="stats" aria-label="Summary"></section>
+  <div class="grid">
+    <article>
+      <h2>Cumulative net profit</h2>
+      <output id="detail"></output>
+      <svg viewBox="0 0 560 210" role="img" aria-label="Running profit in US dollars by close date"></svg>
+      <input type="range" min="0" max="9" value="9" id="cursor" aria-label="Explore trade dates">
+      <div class="dates"><span id="first"></span><span id="last"></span></div>
+    </article>
+    <article class="ask">
+      <h2>Ask the journal</h2>
+      <p>Choose a question or type your own. Answers use simple rules and the selected trades.</p>
+      <form><input id="question" aria-label="Question" maxlength="120" placeholder="How many wins?" required><button>Ask</button></form>
+      <div id="examples"><button>Win rate?</button><button>Total fees?</button><button>How many losses?</button><button>Net profit for AXQ?</button></div>
+      <output id="answer" aria-live="polite"></output>
+    </article>
+  </div>
+  <article>
+    <h2>Closed trades</h2>
+    <div class="scroll">
+      <table><thead><tr><th>Date</th><th>Symbol</th><th>Net P&amp;L</th><th>Side</th><th>Qty</th><th>Entry</th><th>Exit</th><th>Fees</th><th>ID</th></tr></thead><tbody></tbody></table>
+    </div>
+  </article>
+  <footer>Fictional trades in USD. Calculations run in your browser. <a href="https://github.com/pasarpota1/applied-ai-lab">Applied AI Lab ↗</a></footer>
+</main>
+</body>
+</html>

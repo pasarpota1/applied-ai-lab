@@ -1,0 +1,11 @@
+trade_id,closed,symbol,side,quantity,entry,exit,fees
+S001,2026-01-05,AXQ,long,10,10,12,1
+S002,2026-01-06,BNQ,short,5,20,22,1
+S003,2026-01-07,AXQ,long,20,20,20,0
+S004,2026-01-08,CZQ,short,8,10,8,1
+S005,2026-01-09,BNQ,long,5,18,15,1
+S006,2026-01-12,AXQ,short,10,12,11,1
+S007,2026-01-13,CZQ,long,20,7,9,2
+S008,2026-01-14,BNQ,long,3,10,9,1
+S009,2026-01-15,CZQ,short,10,12,13,1
+S010,2026-01-16,AXQ,long,12,13,15,2

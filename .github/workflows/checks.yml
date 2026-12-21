@@ -1,0 +1,35 @@
+name: Demo checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check standalone examples
+        run: |
+          set -eu
+          for d in search evalkit risk contracts; do python -m unittest discover -s "$d" -v; done
+      - name: Check API and read-only MCP tools
+        working-directory: journal
+        run: |
+          python -m pip install uv
+          uv run --locked pytest -q
+      - name: Build the frontend and test a PostgreSQL import
+        working-directory: journal
+        run: |
+          set -eu
+          export JOURNAL_PASSWORD="$(python -c 'import secrets; print(secrets.token_hex(32))')"
+          echo "::add-mask::$JOURNAL_PASSWORD"
+          trap 'docker compose down -v' EXIT
+          docker compose up -d --build --wait
+          curl -fsS --retry 12 --retry-connrefused --retry-delay 2 http://127.0.0.1:8000/ >/dev/null
+          curl -fsS -H 'Content-Type: text/csv' --data-binary @sample.csv http://127.0.0.1:8000/api/import
+          curl -fsS http://127.0.0.1:8000/api/report | python -c 'import json,sys; d=json.load(sys.stdin); assert (d["count"],d["net"],d["fees"])==(10,6100,1100)'

@@ -1,0 +1,15 @@
+.env*
+*.db*
+*.sqlite*
+*.pem
+*.key
+*.pfx
+.venv/
+.pytest_cache/
+__pycache__/
+*.pyc
+node_modules/
+dist/
+*.log
+*.csv
+!journal/sample.csv

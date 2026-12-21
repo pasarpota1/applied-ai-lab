@@ -1,0 +1,6 @@
+SYNTHETIC EXAMPLE
+Supplier: Example Supplier C
+Effective date: 2026-03-01
+Renewal date: 2026-02-28
+Payment terms: Net 45
+Payment terms: Net 60

@@ -1,0 +1,6 @@
+SYNTHETIC EXAMPLE
+Supplier: Example Supplier A
+Customer: Example Customer B
+Effective date: 2026-01-01
+Renewal date: 2027-01-01
+Payment terms: Net 30

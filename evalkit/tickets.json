@@ -1,0 +1,21 @@
+{
+  "questions": [
+    {"id":"t1", "prompt":"I was billed twice. Which queue owns this?", "expected":"billing"},
+    {"id":"t2", "prompt":"I forgot my password. Which queue owns this?", "expected":"access"},
+    {"id":"t3", "prompt":"The CSV export is missing a column. Which queue owns this?", "expected":"data"},
+    {"id":"t4", "prompt":"I cannot sign in to see my invoice. Which queue owns this?", "expected":"access"},
+    {"id":"t5", "prompt":"The import fails on an invalid date. Which queue owns this?", "expected":"data"}
+  ],
+  "responses": [
+    {"model":"fixture-a","id":"t1","answer":"billing","latency_ms":120,"cost_microusd":20},
+    {"model":"fixture-a","id":"t2","answer":"ACCESS","latency_ms":104,"cost_microusd":22},
+    {"model":"fixture-a","id":"t3","answer":"data","latency_ms":99,"cost_microusd":24},
+    {"model":"fixture-a","id":"t4","answer":"billing","latency_ms":132,"cost_microusd":28},
+    {"model":"fixture-a","id":"t5","answer":"","latency_ms":600,"cost_microusd":6},
+    {"model":"fixture-b","id":"t1","answer":"billing","latency_ms":180,"cost_microusd":90},
+    {"model":"fixture-b","id":"t2","answer":"access","latency_ms":176,"cost_microusd":102},
+    {"model":"fixture-b","id":"t3","answer":"data","latency_ms":190,"cost_microusd":98},
+    {"model":"fixture-b","id":"t4","answer":"access","latency_ms":240,"cost_microusd":110},
+    {"model":"fixture-b","id":"t5","answer":"data","latency_ms":280,"cost_microusd":100}
+  ]
+}
